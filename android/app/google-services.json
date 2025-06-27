@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "888654577678",
+    "project_id": "chat-app-abfa3",
+    "storage_bucket": "chat-app-abfa3.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:888654577678:android:e7e903f82cb4072bd8bc5f",
+        "android_client_info": {
+          "package_name": "com.example.boold_donation"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZ6kuoHQnEVCtkCcNgzaMAB8DQJTDxiRQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:888654577678:android:bfa4f6dc2bb795d8d8bc5f",
+        "android_client_info": {
+          "package_name": "com.example.vegitable"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZ6kuoHQnEVCtkCcNgzaMAB8DQJTDxiRQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
