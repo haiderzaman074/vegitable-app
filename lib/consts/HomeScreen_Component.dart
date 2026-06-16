@@ -54,12 +54,12 @@ List<String> fruitsList = [
 ];
 
 List<String> fruitImageList = [
-  'https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlYqBjpykIoEq3NvXkT75-c_B3b5BA3fNJHg&s',
   'https://upload.wikimedia.org/wikipedia/commons/8/8a/Banana-Single.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg',
-  'https://upload.wikimedia.org/wikipedia/commons/c/cb/Pineapple_and_cross_section.jpg',
+  'https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg', // Orange
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF2TZmbgH6X3h0Zk7nkLqsgPsv410b75BMwg&s', // Strawberry
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH6F9UpoNKpC3fRkB6Ryjp8rd-z8MjvzZfFQ&s',// mango
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtBaqeGPgvmAqylFCV7Pec2088KdfQxgBisQ&s',
   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFJZNo0JCDx5JulP4NH7jCrEUXvPBL0AqF8A&s',
   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_YU2TJxgiEzT_uDU-CJ7iPVheIkaI8HyHEQ&s',
 ];
@@ -108,7 +108,7 @@ List<String> herbList = [
 ];
 
 List<String> herbImageList = [
-  'https://i.pinimg.com/736x/ab/88/19/ab8819dfe0c3a286f67d16370811ac5e.jpg',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXyb9XDed6y_45mSmQHDet-7_LQ967Iu3DsRhWiVzcwjhDfcVSpbcMy7LdFKy2o56hjaM&usqp=CAU',
   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNd1mV44ol9koTo2_Dx0znajkM3W7vIsqf9Q&s',
   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsK1G5AW-EL6WVFD1VxsssQaf4L_KuMlbohA&s',
   'https://www.veritable-potager.fr/399-home_default/organic-curly-parsley-lingot.jpg',
@@ -117,3 +117,5 @@ List<String> herbImageList = [
   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbenf25kzx89Jo392BKjeLAyfBorqT_1wKWw&s',
   'https://www.sunnyviewseeds.com/wp-content/uploads/2024/09/Dill-Soya.jpg',
 ];
+
+ String? version ='1.2.0';

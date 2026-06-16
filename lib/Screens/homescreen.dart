@@ -1,7 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:vegitable/Widgets/HomeScreen%20Widget/Product%20Listing.dart';
+import 'package:vegitable/Widgets/HomeScreen%20Widget/drawerside.dart';
 
 import '../Component/HomeScreen_Component.dart';
+import '../Component/app color.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -11,6 +15,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  //==============================================================||
+
+  
+  
+  
+  
+  //===============================================================||
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,29 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 5,),
         ],
       ),
-      drawer: Drawer(
-        child: SafeArea(
-          child: Column(
-            children: [
-             GestureDetector(
-               onTap: (){},
-               child: Padding(
-                 padding: const EdgeInsets.all(8.0),
-                 child: Row(
-                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children: [
-                     Text('Logout',style: TextStyle(
-                       fontSize: 18,fontWeight: FontWeight.bold,
-                     ),),
-                     Icon(Icons.logout,color: Colors.grey.shade500,)
-                   ],
-                 ),
-               ),
-             )
-            ],
-          ),
-        ),
-      ),
+      drawer: Drawersideer(),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
         child: SingleChildScrollView(
@@ -123,12 +112,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 15,),
+              //================================================||
+              //                 Herbs Seasoning
+              //================================================||
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Herbs Seasonings',style: TextStyle(
-                    fontWeight: FontWeight.bold,fontSize: 18,
-                  ),),
+                  Text('Herbs Seasonings',style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w800,fontSize: 16,
+                  )),
                   Text('View all',style: TextStyle(
                     fontWeight: FontWeight.normal,fontSize: 16,
                     color: Colors.grey
@@ -137,135 +129,57 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 10,),
               SizedBox(
-                height: 260,
+                height: 250, // Adjust as needed
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: textList.length,
+                  itemCount: herbList.length,
                   itemBuilder: (context, index) {
-                    return Container(
-                      width: 180,
-                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.3),
-                            blurRadius: 5,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-                              child: Image.network(
-                                herbImageList[index],
-                                fit: BoxFit.cover,
-                                width: double.infinity,
-                                loadingBuilder: (context, child, loadingProgress) {
-                                  if (loadingProgress == null) return child;
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: SizedBox(
-                                        height: 30,
-                                        width: 30,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: Icon(Icons.broken_image, size: 50, color: Colors.grey),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  herbList[index],
-                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                                ),
-                                const SizedBox(height: 2),
-                                 Text(
-                                  PriceList[index],
-                                  style: TextStyle(color: Colors.grey),
-                                ),
-                                const SizedBox(height: 5),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Container(
-                                      height: 30,
-                                      width: 80,
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          const Text('50g', style: TextStyle(color: Colors.grey, fontSize: 12)),
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.keyboard_arrow_down, color: Colors.yellowAccent, size: 16),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 35,
-                                      width: 80,
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.remove, color: Colors.yellowAccent, size: 16),
-                                          ),
-                                          const Text('1', style: TextStyle(color: Colors.black, fontSize: 12)),
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.add, color: Colors.yellowAccent, size: 16),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                    return SingalProduct(
+                      onTap: () {
+                        print('Tapped on ${herbList[index]}');
+                      },
+                      productImage: herbImageList[index],
+                      productName: herbList[index],
                     );
                   },
                 ),
               ),
+              const SizedBox(height: 15,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Fresh Fruits',style: TextStyle(
-                    fontWeight: FontWeight.bold,fontSize: 18,
+                  Text('Fresh Fruits',style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w800,fontSize: 16,
+                  )),
+                  Text('View all',style: TextStyle(
+                      fontWeight: FontWeight.normal,fontSize: 16,
+                      color: Colors.grey
+                  ),)
+                ],
+              ),
+              const SizedBox(height: 10,),
+              SizedBox(
+                height: 250, // Adjust as needed
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: herbList.length,
+                  itemBuilder: (context, index) {
+                    return SingalProduct(
+                      onTap: () {
+                        print('Tapped on ${fruitsList[index]}');
+                      },
+                      productImage: fruitImageList[index],
+                      productName: fruitsList[index],
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 15,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Root Vegetable',style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w800,fontSize: 16,
                   ),),
                   Text('View all',style: TextStyle(
                       fontWeight: FontWeight.normal,fontSize: 16,
@@ -275,264 +189,17 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 10,),
               SizedBox(
-                height: 260,
+                height: 250, // Adjust as needed
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: fruitsList.length,
+                  itemCount: herbList.length,
                   itemBuilder: (context, index) {
-                    return Container(
-                      width: 180,
-                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.3),
-                            blurRadius: 5,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-                              child: Image.network(
-                                fruitImageList[index],
-                                fit: BoxFit.cover,
-                                width: double.infinity,
-                                loadingBuilder: (context, child, loadingProgress) {
-                                  if (loadingProgress == null) return child;
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: SizedBox(
-                                        height: 30,
-                                        width: 30,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: Icon(Icons.broken_image, size: 50, color: Colors.grey),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  fruitsList[index],
-                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                                ),
-                                const SizedBox(height: 2),
-                               Text(
-                                  PriceList[index],
-                                  style: TextStyle(color: Colors.grey),
-                                ),
-                                const SizedBox(height: 5),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Container(
-                                      height: 30,
-                                      width: 80,
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          const Text('50g', style: TextStyle(color: Colors.grey, fontSize: 12)),
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.keyboard_arrow_down, color: Colors.yellowAccent, size: 16),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 35,
-                                      width: 80,
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.remove, color: Colors.yellowAccent, size: 16),
-                                          ),
-                                          const Text('1', style: TextStyle(color: Colors.black, fontSize: 12)),
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.add, color: Colors.yellowAccent, size: 16),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Root Vegetable',style: TextStyle(
-                    fontWeight: FontWeight.bold,fontSize: 18,
-                  ),),
-                  Text('View all',style: TextStyle(
-                      fontWeight: FontWeight.normal,fontSize: 16,
-                      color: Colors.grey
-                  ),)
-                ],
-              ),
-              const SizedBox(height: 10,),
-              SizedBox(
-                height: 260,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: fruitsList.length,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      width: 180,
-                      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.3),
-                            blurRadius: 5,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-                              child: Image.network(
-                                rootVegImageList[index],
-                                fit: BoxFit.cover,
-                                width: double.infinity,
-                                loadingBuilder: (context, child, loadingProgress) {
-                                  if (loadingProgress == null) return child;
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: SizedBox(
-                                        height: 30,
-                                        width: 30,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Container(
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
-                                      child: Icon(Icons.broken_image, size: 50, color: Colors.grey),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  rootVegList[index],
-                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  PriceList[index],
-                                  style: TextStyle(color: Colors.grey),
-                                ),
-                                const SizedBox(height: 5),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Container(
-                                      height: 30,
-                                      width: 80,
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          const Text('50g', style: TextStyle(color: Colors.grey, fontSize: 12)),
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.keyboard_arrow_down, color: Colors.yellowAccent, size: 16),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 35,
-                                      width: 80,
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        border: Border.all(color: Colors.grey),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.remove, color: Colors.yellowAccent, size: 16),
-                                          ),
-                                          const Text('1', style: TextStyle(color: Colors.black, fontSize: 12)),
-                                          GestureDetector(
-                                            onTap: () {},
-                                            child: const Icon(Icons.add, color: Colors.yellowAccent, size: 16),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                    return SingalProduct(
+                      onTap: () {
+                        print('Tapped on ${rootVegList[index]}');
+                      },
+                      productImage: rootVegImageList[index],
+                      productName: rootVegList[index],
                     );
                   },
                 ),
