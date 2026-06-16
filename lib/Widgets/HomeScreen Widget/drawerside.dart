@@ -2,17 +2,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:vegitable/Screens/My%20Profile/my%20profile.dart';
+import 'package:vegitable/Screens/Review%20Cart/review%20cart.dart';
 
-import '../../Component/HomeScreen_Component.dart';
-import '../../Component/app color.dart';
+import '../../consts/HomeScreen_Component.dart';
+import '../../consts/app color.dart';
+
+
 
 class Drawersideer extends StatelessWidget {
-  Widget Listtil(IconData? icon,String? title){
+  Widget Listtil(IconData? icon, String? title, VoidCallback onTap) {
     return ListTile(
-      title: Text(title!,style: TextStyle(color: Colors.black45),),
-      leading: Icon(icon,size: 32,),
+      onTap: onTap,  // ✅ use onTap here
+      title: Text(
+        title!,
+        style: const TextStyle(color: Colors.black45),
+      ),
+      leading: Icon(icon, size: 32),
     );
   }
+
   const Drawersideer({super.key});
 
   @override
@@ -56,14 +65,32 @@ class Drawersideer extends StatelessWidget {
                   ],
                 )
             ),
-            Listtil(Icons.home, 'Home'),
-            Listtil(Icons.shop_outlined, 'Review Cart'),
-            Listtil(Icons.person, 'My Profile'),
-            Listtil(Icons.notifications_none, 'Notification'),
-            Listtil(Icons.star_border_outlined, 'Rating & Reviews'),
-            Listtil(Icons.favorite_border, 'Wishlist'),
-            Listtil(Icons.copy, 'Raise a Compliant'),
-            Listtil(Icons.format_quote_outlined, 'FAQs'),
+            Listtil(Icons.home, 'Home', () {
+              Navigator.pop(context); // Example: close drawer or navigate
+            }),
+            Listtil(Icons.shop_outlined, 'Review Cart', () {
+              // Navigate to Review Cart screen
+              Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReviewCart()));
+            }),
+            Listtil(Icons.person, 'My Profile', () {
+              Navigator.of(context).push(MaterialPageRoute(builder: (_) => Myprofile()));
+            }),
+            Listtil(Icons.notifications_none, 'Notification', () {
+              // Navigate to Notifications
+            }),
+            Listtil(Icons.star_border_outlined, 'Rating & Reviews', () {
+              // Navigate to Rating & Reviews
+            }),
+            Listtil(Icons.favorite_border, 'Wishlist', () {
+              // Navigate to Wishlist
+            }),
+            Listtil(Icons.copy, 'Raise a Compliant', () {
+              // Navigate to Raise a Complaint
+            }),
+            Listtil(Icons.format_quote_outlined, 'FAQs', () {
+              // Navigate to FAQs
+            }),
+
             Container(
               height: 350,
               child: Padding(

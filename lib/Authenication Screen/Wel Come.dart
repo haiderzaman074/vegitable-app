@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -124,8 +125,8 @@ class _WelComeState extends State<WelCome> {
                     width: 24,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                      : Image.network(
-                    'https://static.vecteezy.com/system/resources/thumbnails/046/861/647/small_2x/google-logo-transparent-background-free-png.png',
+                      : CachedNetworkImage(
+                    imageUrl:'https://static.vecteezy.com/system/resources/thumbnails/046/861/647/small_2x/google-logo-transparent-background-free-png.png',
                     height: 24,
                     width: 24,
                   ),
